@@ -1,6 +1,6 @@
 # README audit
 
-All 45 requested documentation items were reviewed against the local README. The links identify the corresponding sections. This is a content audit. Remote publication and hosted rendering remain pending.
+All 45 requested documentation items were reviewed against the README. The links identify corresponding sections. This is a content audit, not an independent end-to-end re-execution. GitHub CI and Pages have successfully run for the release checkpoint; the live workbench hosts saved evidence.
 
 | Item | Requirement | README section | Scope |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ All 45 requested documentation items were reviewed against the local README. The
 | 4 | Engineering achievements | [Executive summary](../README.md#executive-summary) | Present |
 | 5 | Measured results | [Evaluation and results](../README.md#evaluation-and-results) | Present |
 | 6 | Capabilities | [Explore the workbench](../README.md#explore-the-workbench) | Present |
-| 7 | Workflow screenshots | [Explore the workbench](../README.md#explore-the-workbench) | Present |
+| 7 | Workflow screenshots | [Workbench gallery](../README.md#workbench-gallery) | Ten inline captures, including the hero, gallery and evaluation evidence; hosted rendering still requires visual spot-check. |
 | 8 | Architecture diagram | [Architecture](../README.md#architecture) | Present |
 | 9 | Execution sequence | [Execution sequence](../README.md#execution-sequence) | Present |
 | 10 | Run state machine | [Run state machine](../README.md#run-state-machine) | Present |
@@ -42,7 +42,7 @@ All 45 requested documentation items were reviewed against the local README. The
 | 36 | Uncertainty | [Evaluation and results](../README.md#evaluation-and-results) | Present |
 | 37 | Performance and resources | [Performance and resources](../README.md#performance-and-resources) | Post-run samples. Continuous peak memory unavailable. |
 | 38 | Threat model | [Threat model and limitations](../README.md#threat-model-and-limitations) | Present |
-| 39 | Testing and CI | [Verification and reproduction](../README.md#verification-and-reproduction) | Local checks passed. Remote CI pending. |
+| 39 | Testing and CI | [Verification and reproduction](../README.md#verification-and-reproduction) | [Remote CI succeeded](https://github.com/SaiPraneeth9955/agentledger-execution-governance/actions/runs/51623579375) on the verified release checkpoint; documentation-only follow-up requires its own CI. |
 | 40 | Benchmark reproduction | [Verification and reproduction](../README.md#verification-and-reproduction) | Frozen sources retained. Full reproduction requires the model and fresh workspace. |
 | 41 | Troubleshooting | [Troubleshooting](../README.md#troubleshooting) | Present |
 | 42 | Engineering choices | [Architecture](../README.md#architecture) | Present |

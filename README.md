@@ -2,7 +2,7 @@
 
 **Durable execution, observability and governance for local AI agents.** Follow a synthetic customer request through a model decision, tool call, authorization check, reviewer decision and sandbox receipt.
 
-[Captioned walkthrough](docs/demo/agentledger.mp4) · [Technical briefing](docs/demo/briefing.pdf) · [Evaluation evidence](evidence/summary.json) · [Interview guide](docs/interview.md)
+[Live read-only workbench](https://saipraneeth9955.github.io/agentledger-execution-governance/) · [Captioned walkthrough](docs/demo/agentledger.mp4) · [Technical briefing](docs/demo/briefing.pdf) · [Evaluation evidence](evidence/summary.json) · [Interview guide](docs/interview.md)
 
 ![The Trace Desk shows the recorded refund for O801, its model calls, handoffs, approval and receipt.](docs/screenshots/trace.png)
 
@@ -10,6 +10,7 @@
 
 - [Executive summary](#executive-summary)
 - [Explore the workbench](#explore-the-workbench)
+  - [Workbench gallery](#workbench-gallery)
 - [Architecture](#architecture)
 - [Install and run](#install-and-run)
 - [SDK and developer interfaces](#sdk-and-developer-interfaces)
@@ -47,6 +48,22 @@ The [run list](docs/screenshots/runs.png) supports search, status, agent and mod
 | Evidence | Paired results, failures and overhead | [Evaluation](docs/screenshots/evaluation.png) |
 
 The approved Trace Desk uses horizontal navigation, a dark time-aligned waterfall and a linked inspector. The topology and review workspaces share its visual system. The [production review](docs/verification.md) compares it with the [earlier portfolio applications](design/screens/comparison.png).
+
+### Workbench gallery
+
+These are real production-browser captures of saved synthetic runs, not design mockups. The static Pages site is read-only; approval buttons are only active through the authenticated loopback runtime.
+
+| Run discovery and filtering | Evidence-linked span inspection |
+| --- | --- |
+| ![Run discovery with filters and run selection](docs/screenshots/runs.png) | ![Selected execution span with recorded evidence](docs/screenshots/inspector.png) |
+| **Agent handoffs and execution topology** | **Governance and blocked actions** |
+| ![Actual agent handoff topology with approval branch](docs/screenshots/topology.png) | ![Denied refund incident with policy and audit evidence](docs/screenshots/governance.png) |
+| **Recorded approval** | **Audit ledger verification** |
+| ![Historical approval record in read-only evidence mode](docs/screenshots/approval.png) | ![Audit events and trusted integrity checkpoint](docs/screenshots/audit.png) |
+| **Post-commit recovery** | **Mobile chronology** |
+| ![Recovery of the sandbox receipt after worker termination](docs/screenshots/recovery.png) | <img src="docs/screenshots/mobile.png" alt="Accessible mobile chronology for agent execution spans" width="240" /> |
+
+The [full-size captures](docs/screenshots/) are linked separately for detailed inspection. Every timing and receipt comes from saved evidence; no production workloads or customer transactions are implied.
 
 ## Architecture
 
@@ -379,7 +396,7 @@ npm run test:browser
 npm audit --audit-level=moderate
 ```
 
-[Verification record](docs/verification.md) · [Browser checks](evidence/browser.json) · [Lighthouse](evidence/lighthouse.md) · [Verification CI](.github/workflows/verify.yml) · [Pages workflow](.github/workflows/pages.yml)
+[Verification record](docs/verification.md) · [Browser checks](evidence/browser.json) · [Lighthouse](evidence/lighthouse.md) · [Verified CI run](https://github.com/SaiPraneeth9955/agentledger-execution-governance/actions/runs/51623579375) · [Successful Pages deployment](https://github.com/SaiPraneeth9955/agentledger-execution-governance/actions/runs/51623710436) · [Verification workflow](.github/workflows/verify.yml) · [Pages workflow](.github/workflows/pages.yml)
 
 The browser suite covers five viewport sizes, keyboard focus, reduced motion, chronology, zoom, search, approval visibility and axe checks. The local service test used real Ollama with separate operator and reviewer tokens. The [test script](scripts/live.py) automates both sessions. CI uses CPU-only fixtures.
 

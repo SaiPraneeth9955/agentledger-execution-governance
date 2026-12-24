@@ -14,4 +14,10 @@ The [earlier portfolio comparison](../design/screens/comparison.png) shows perma
 
 ## Release status
 
-Local tests, browser checks and media verification are distinct from GitHub Actions. GitHub publication, Pages, hosted README inspection and remote CI require a repository with write access. The target returned 404 during setup. The [verification workflow](../.github/workflows/verify.yml) includes secret scanning and dependency audits. The [deployment workflow](../.github/workflows/pages.yml) publishes only the static build.
+The public repository was created and the release checkpoint `512959462b7cdae285b7892c89332159ce5b5a01` passed [GitHub Actions verification](https://github.com/SaiPraneeth9955/agentledger-execution-governance/actions/runs/51623579375): Python runtime tests, evidence-digest checks, browser checks, dependency auditing and Gitleaks. Its [GitHub Pages deployment](https://github.com/SaiPraneeth9955/agentledger-execution-governance/actions/runs/51623710436) succeeded at [the saved-evidence workbench](https://saipraneeth9955.github.io/agentledger-execution-governance/). This does not constitute independent live-model re-evaluation on GitHub's CPU runners or a manual screen-reader audit.
+
+The first remote run exposed stale evidence-manifest hashes and an incorrect Gitleaks Go module path. Original evidence was preserved; the manifest was recalculated from committed bytes by the CI runner, and the installation path was corrected. The scan then identified 52 synthetic 64-hex idempotency-key values under `intent.key` and `payload.key` in three frozen evidence files; a narrowly scoped [allowlist](../.gitleaks.toml) suppresses only that generic-key signature in those fixtures, with the full remainder of the default ruleset still active.
+
+One overlapping Pages workflow attempt subsequently failed to retrieve its own artifact; an earlier Pages deployment for the same checkpoint had succeeded. Any later documentation commits require fresh CI and Pages verification.
+
+The [verification workflow](../.github/workflows/verify.yml) includes secret scanning and dependency audits. The [deployment workflow](../.github/workflows/pages.yml) publishes only the static, read-only build.
