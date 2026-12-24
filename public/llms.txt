@@ -1,0 +1,7 @@
+# AgentLedger
+
+> Local agent execution and sandbox governance. The published workbench contains saved synthetic evidence.
+
+## Evidence
+
+- [Saved runs](./evidence.json): Recorded events, traces, decisions and benchmark results.

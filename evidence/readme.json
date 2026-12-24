@@ -1,0 +1,18 @@
+{
+  "render": "local Markdown preview",
+  "auditItems": 45,
+  "results": [
+    {
+      "width": 1440,
+      "diagrams": 7,
+      "images": 2,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "diagrams": 7,
+      "images": 2,
+      "overflow": false
+    }
+  ]
+}

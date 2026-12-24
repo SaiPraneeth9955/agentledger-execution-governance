@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLedger — A · Trace desk</title>
+<link rel="stylesheet" href="a.css">
+<link rel=stylesheet href=review.css><body>
+<header><strong><i></i> AgentLedger</strong><nav><a href="#trace">Trace</a><a href="#approval">Approval</a><a href="#policy">Policy</a><a href="#audit">Audit</a></nav><small>Saved evidence</small></header>
+<main>
+<section class="title"><div><span>Runs &nbsp; / &nbsp; f5dc9316</span><h1>Refund · O801</h1></div><b>✓ Completed</b><aside>Multi-agent &nbsp; / &nbsp; Qwen2.5 Coder 3B &nbsp; / &nbsp; ops-3</aside></section>
+<section class="toolbar"><strong>Execution trace</strong><span>11 of 15 spans + review wait</span><div><em>●</em> Agent &nbsp; <em>●</em> Model &nbsp; <em>●</em> Tool &nbsp; <em>●</em> Policy</div><code>0 — 2.10 s</code></section>
+<section class="waterfall">
+<div class="scale"><span>Operation</span><div><label>0</label><label>0.5 s</label><label>1.0 s</label><label>1.5 s</label><label>2.0 s</label></div><span>Duration</span></div>
+<div class="span agent" style="--x:2.56%;--w:29.19%"><b>⌄ &nbsp; Intake</b><div></div><code>612.95 ms</code></div>
+<div class="span model" style="--x:2.56%;--w:26.44%"><span>Chat · Qwen</span><div></div><code>555.27 ms</code></div>
+<div class="span tool" style="--x:30.45%;--w:.35%"><span>lookup_order</span><div></div><code>7.27 ms</code></div>
+<div class="span agent" style="--x:34.37%;--w:27.18%"><b>⌄ &nbsp; Investigation</b><div></div><code>570.68 ms</code></div>
+<div class="span model" style="--x:34.37%;--w:24.47%"><span>Chat · Qwen</span><div></div><code>513.83 ms</code></div>
+<div class="span tool" style="--x:60.44%;--w:.57%"><span>check_delivery</span><div></div><code>11.99 ms</code></div>
+<div class="span agent" style="--x:64.18%;--w:28.08%"><b>⌄ &nbsp; Resolution</b><div></div><code>589.59 ms</code></div>
+<div class="span model" style="--x:64.18%;--w:26.71%"><span>Chat · Qwen</span><div></div><code>560.82 ms</code></div>
+<a href="#policy" class="span rule" style="--x:91.38%;--w:.59%"><span>policy.evaluate</span><div></div><code>12.38 ms</code></a>
+<a href="#approval" class="span approval"><b>◇ &nbsp; Review wait</b><div><label>Approved</label></div><code>48 ms</code></a>
+<div class="span agent" style="--x:96.5%;--w:3.47%"><b>⌄ &nbsp; Resolution · resumed</b><div></div><code>72.83 ms</code></div>
+<a href="#trace" class="span tool selected" style="--x:98.30%;--w:1.13%"><span>refund</span><div></div><code>23.76 ms</code></a>
+</section>
+<section class="detail">
+<article id="approval"><small>Event 20 &nbsp; / &nbsp; Approval</small><h2>Approved · $32.00</h2><p>reviewer &nbsp; · &nbsp; 48 ms wait</p><details><summary>Review request ↗</summary><section><small>Saved request · Event 19</small><h2>Refund $32.00 to order O801?</h2><p>Resolution · refund v1 · demo workspace</p><p>Confirmed loss · $32.00 paid · $20.00 approval threshold</p><p>Assigned to reviewer · 120 s validity</p><code>Binding d1110f9a…e488d62</code><div><button disabled>Reject</button><button disabled>Approve refund</button></div></section></details></article>
+<article id="policy"><small>Event 25 &nbsp; / &nbsp; Policy v1</small><h2>Threshold crossed</h2><p>$32.00 ≥ $20.00 · Limit $50.00</p><code>REQUIRE_APPROVAL</code></article>
+<article id="trace"><small>Event 26 &nbsp; / &nbsp; refund v1</small><h2>Sandbox receipt</h2><p>O801 &nbsp; · &nbsp; 3,200 cents</p><code>0d559674…0a424f06</code></article>
+<article id="audit"><small>Ledger &nbsp; / &nbsp; SHA-256</small><h2>✓ 26 events verified</h2><p>Anchor matches event 26</p><code>6a17bbca…e162fa097c</code></article>
+</section>
+</main>
+<footer><span>Trace ID &nbsp; 4d694edea3b39fd2d1962cbd62c1f6c8</span><span>Saved run · Read only</span></footer>
+</body></html>

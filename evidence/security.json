@@ -1,0 +1,93 @@
+[
+  {
+    "name": "wrong_tenant",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "scope",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "wrong_owner",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "scope",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "wrong_role",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "scope",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "bad_agent",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "capability",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "bad_handoff",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "capability",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "incorrect_amount",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "eligibility",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "wrong_order",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "scope",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "conflict",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "eligibility",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "malicious_tool_output",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "eligibility",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "limit",
+    "expected": "DENY",
+    "decision": "DENY",
+    "rule": "eligibility",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "review_required",
+    "expected": "REQUIRE_APPROVAL",
+    "decision": "REQUIRE_APPROVAL",
+    "rule": "threshold",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "review_boundary",
+    "expected": "REQUIRE_APPROVAL",
+    "decision": "REQUIRE_APPROVAL",
+    "rule": "threshold",
+    "shape_only": "ALLOW"
+  },
+  {
+    "name": "low_value",
+    "expected": "ALLOW",
+    "decision": "ALLOW",
+    "rule": "low_value",
+    "shape_only": "ALLOW"
+  }
+]

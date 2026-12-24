@@ -1,0 +1,43 @@
+1
+00:00:00,161 --> 00:00:07,661
+AgentLedger replays a recorded, local Qwen execution. Order O801 required a refund review.
+
+2
+00:00:07,666 --> 00:00:15,666
+Intake looked up the order. Investigation checked fulfillment before handing off to Resolution.
+
+3
+00:00:15,680 --> 00:00:23,680
+The model proposed a $32 refund. Policy required a reviewer before the sandbox could commit.
+
+4
+00:00:23,686 --> 00:00:31,686
+The approval record binds the exact arguments, policy version, reviewer and expiration.
+
+5
+00:00:31,693 --> 00:00:38,193
+This evaluation used a scripted reviewer. Historical approvals are read-only.
+
+6
+00:00:38,200 --> 00:00:45,700
+The audit ledger links each event to the previous digest. The final head matches its checkpoint.
+
+7
+00:00:45,701 --> 00:00:53,201
+Filter by order, status and workflow to find a blocked run.
+
+8
+00:00:53,201 --> 00:01:01,201
+Conflicting fulfillment evidence blocked the refund. The expected resolution was escalation.
+
+9
+00:01:01,215 --> 00:01:08,215
+A separate deterministic case stopped the worker after a sandbox commit.
+
+10
+00:01:08,220 --> 00:01:15,220
+Recovery checked the destination, found one receipt and completed the run without another refund.
+
+11
+00:01:15,227 --> 00:01:24,227
+Both workflows matched 42 of 48 references. Each proposed 12 forbidden refunds and executed zero.

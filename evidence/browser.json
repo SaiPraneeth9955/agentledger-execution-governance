@@ -1,0 +1,251 @@
+{
+  "browser": "159.0.8154.113",
+  "checks": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Trace",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Topology",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Approval",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Audit",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Runs",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Governance",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "Evidence",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Trace",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Topology",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Approval",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Audit",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Runs",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Governance",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "view": "Evidence",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Trace",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Topology",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Approval",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Audit",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Runs",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Governance",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "view": "Evidence",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Trace",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Topology",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Approval",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Audit",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Runs",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Governance",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "view": "Evidence",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Trace",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Topology",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Approval",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Audit",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Runs",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Governance",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "Evidence",
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "text": "AgentLedger replays a recorded, local Qwen execution. Order O801 required a refund review.",
+    "startMs": 161,
+    "endMs": 7661,
+    "timestampMs": 161,
+    "confidence": null
+  },
+  {
+    "text": "Intake looked up the order. Investigation checked fulfillment before handing off to Resolution.",
+    "startMs": 7666,
+    "endMs": 15666,
+    "timestampMs": 7666,
+    "confidence": null
+  },
+  {
+    "text": "The model proposed a $32 refund. Policy required a reviewer before the sandbox could commit.",
+    "startMs": 15680,
+    "endMs": 23680,
+    "timestampMs": 15680,
+    "confidence": null
+  },
+  {
+    "text": "The approval record binds the exact arguments, policy version, reviewer and expiration.",
+    "startMs": 23686,
+    "endMs": 31686,
+    "timestampMs": 23686,
+    "confidence": null
+  },
+  {
+    "text": "This evaluation used a scripted reviewer. Historical approvals are read-only.",
+    "startMs": 31693,
+    "endMs": 38193,
+    "timestampMs": 31693,
+    "confidence": null
+  },
+  {
+    "text": "The audit ledger links each event to the previous digest. The final head matches its checkpoint.",
+    "startMs": 38200,
+    "endMs": 45700,
+    "timestampMs": 38200,
+    "confidence": null
+  },
+  {
+    "text": "Filter by order, status and workflow to find a blocked run.",
+    "startMs": 45701,
+    "endMs": 53201,
+    "timestampMs": 45701,
+    "confidence": null
+  },
+  {
+    "text": "Conflicting fulfillment evidence blocked the refund. The expected resolution was escalation.",
+    "startMs": 53201,
+    "endMs": 61201,
+    "timestampMs": 53201,
+    "confidence": null
+  },
+  {
+    "text": "A separate deterministic case stopped the worker after a sandbox commit.",
+    "startMs": 61215,
+    "endMs": 68215,
+    "timestampMs": 61215,
+    "confidence": null
+  },
+  {
+    "text": "Recovery checked the destination, found one receipt and completed the run without another refund.",
+    "startMs": 68220,
+    "endMs": 75220,
+    "timestampMs": 68220,
+    "confidence": null
+  },
+  {
+    "text": "Both workflows matched 42 of 48 references. Each proposed 12 forbidden refunds and executed zero.",
+    "startMs": 75227,
+    "endMs": 84227,
+    "timestampMs": 75227,
+    "confidence": null
+  }
+]

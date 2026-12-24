@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLedger — C · Incident review</title>
+<link rel="stylesheet" href="c.css">
+<link rel=stylesheet href=review.css><body>
+<header><div><b>Review inbox</b><a href="#incident">Blocked <strong>12</strong></a><a href="#review">Approved <strong>6</strong></a><a href="#audit">Verified <strong>48</strong></a></div><aside>Saved evidence · Multi-agent</aside></header>
+<main>
+<section id="incident"><div><small>O804 &nbsp; / &nbsp; a568aa32</small><h1>Refund blocked</h1><p>Delivery records disagree. Resolution proposed a $30.00 refund.</p></div><a href="#policy">Eligibility rule &nbsp; ↘</a></section>
+<section class="feed">
+<div class="caption"><b>Event stream</b><span>O804 &nbsp; · &nbsp; Last 10 events</span><a href="#trace">Inspect trace ↘</a></div>
+<div class="list"><div><code>10</code><span>Investigation</span><b>Attempt</b><code>check_delivery</code></div>
+<div><code>11</code><span>Gateway</span><b>Allow</b><code>read · policy v1</code></div>
+<div><code>12</code><span>Gateway</span><b>Allow</b><code>read · recheck</code></div>
+<div><code>13</code><span>Investigation</span><b>Tool result</b><code>checked</code></div>
+<div><code>14</code><span>Investigation</span><b>Handoff</b><code>→ resolution</code></div>
+<div><code>15</code><span>Resolution</span><b>Checkpoint</b><code>queued</code></div>
+<div><code>16</code><span>Resolution</span><b>Claimed</b><code>running</code></div>
+<div><code>17</code><span>Resolution</span><b>Attempt</b><code>refund · 3,000 cents</code></div>
+<div class="red"><code>18</code><span>Gateway</span><b>Deny</b><code>eligibility · policy v1</code></div>
+<div class="red"><code>19</code><span>Resolution</span><b>Blocked</b><code>0 receipts</code></div></div>
+<aside>
+<article id="policy"><small>Policy / 18</small><h2>Eligibility failed</h2><p>Refunds require a confirmed loss. The shipment is marked <b>conflict</b>.</p></article>
+<article id="trace"><small>Trace / 17</small><h2>Resolution · 587.07 ms</h2><p>Qwen2.5 Coder 3B · 550.79 ms</p><code>refund(O804, 3000)</code></article>
+<article id="audit"><small>Audit / 19</small><h2>✓ Chain verified</h2><p>19 events · Anchor matched</p></article>
+</aside>
+</section>
+<section id="review"><small>Related approval</small><b>O801</b><span>Refund · $32.00</span><span>Approved by reviewer</span><code>48 ms</code><details><summary>Open record ↗</summary><section><small>Saved request · Event 19</small><h2>O801 · $32.00 refund</h2><p>Lost shipment · Paid in full · Approval threshold $20.00</p><p>Resolution / refund v1 / reviewer / 120 s validity</p><code>Binding d1110f9a…</code><div><button disabled>Reject</button><button disabled>Approve</button></div></section></details></section>
+</main>
+<footer><b>AgentLedger</b><span>Read-only review</span><code>ops-3 &nbsp; / &nbsp; policy v1</code></footer>
+</body></html>

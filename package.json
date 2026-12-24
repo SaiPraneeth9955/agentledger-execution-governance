@@ -1,0 +1,20 @@
+{
+  "name": "agentledger-workbench",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node scripts/stage.mjs && vite --host 127.0.0.1",
+    "build": "node scripts/stage.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test scripts/*.test.mjs",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "dependencies": {"react":"19.2.3","react-dom":"19.2.3"},
+  "devDependencies": {
+    "@axe-core/playwright":"4.14.1","@playwright/test":"1.66.1",
+    "@types/react":"19.3.4","@types/react-dom":"19.3.0",
+    "typescript":"5.9.3","vite":"7.3.8","lighthouse":"13.9.1"
+  },
+  "overrides":{"semver":"7.8.6"}
+}

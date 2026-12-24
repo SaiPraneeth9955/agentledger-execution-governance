@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLedger — B · Execution map</title>
+<link rel="stylesheet" href="b.css">
+<link rel=stylesheet href=review.css><body>
+<header><a href="#path">← &nbsp; Runs</a><strong>O801 &nbsp; / &nbsp; Refund</strong><span>✓ Completed</span><aside>Saved evidence &nbsp; · &nbsp; f5dc9316</aside></header>
+<main>
+<section id="path">
+<div class="legend"><b>Agent handoffs</b><span>Multi-agent &nbsp; / &nbsp; ops-3</span><aside>Qwen2.5 Coder 3B</aside></div>
+<div class="map">
+<a class="node" href="#trace"><small>Intake</small><h2>Order lookup</h2><code>lookup_order</code><strong>✓ &nbsp; $32.00 paid</strong></a>
+<a class="node" href="#trace"><small>Investigation</small><h2>Fulfillment</h2><code>check_delivery</code><strong>✓ &nbsp; Parcel lost</strong></a>
+<a class="node" href="#trace"><small>Resolution</small><h2>Refund</h2><code>refund · v1</code><strong>✓ &nbsp; 3,200 cents</strong></a>
+<a class="node gate" href="#policy"><small>Gateway</small><h2>Review required</h2><code>threshold · v1</code><strong>◇ &nbsp; $20.00 cutoff</strong></a>
+<a class="node final" href="#audit"><small>Sandbox</small><h2>Committed</h2><code>0d559674…</code><strong>✓ &nbsp; Receipt</strong></a>
+<a class="human" href="#approval"><small>Human review</small><strong>Approved &nbsp; ✓</strong><code>reviewer · 48 ms</code></a>
+</div>
+</section>
+<section class="sheet">
+<div class="bar"><h1>Refund decision</h1><nav><a href="#trace">Trace</a><a href="#approval">Review</a><a href="#policy">Policy</a><a href="#audit">Audit</a></nav><aside>Events 18–26</aside></div>
+<div class="content">
+<article id="trace"><small>Resolution trace</small><p>Model inference <code>560.82 ms</code></p><p>Policy evaluation <code>12.38 ms</code></p><p>Refund execution <code>23.76 ms</code></p></article>
+<article id="approval"><small>Approval record</small><p>Authorized reviewer <code>reviewer</code></p><p>Action <code>O801 · $32.00</code></p><details><summary>Review request ↗</summary><section><small>Saved request · Event 19</small><h2>Review refund</h2><p>Order <code>O801</code></p><p>Amount <code>$32.00</code></p><p>Eligibility <code>Lost</code></p><p>Policy <code>threshold v1</code></p><p>Binding <code>d1110f9a…</code></p><p>Reviewer <code>reviewer</code></p><p>Validity <code>120 s</code></p><div><button disabled>Reject</button><button disabled>Approve</button></div></section></details></article>
+<article id="policy"><small>Policy checks</small><p>Order ownership <code>Pass</code></p><p>Lost shipment <code>Pass</code></p><p>Approval recheck <code>Pass</code></p></article>
+<article id="audit"><small>Audit chain</small><p>Event count <code>26</code></p><p>Trusted head <code>6a17bbca…</code></p><p>Verification <code>✓ Match</code></p></article>
+</div>
+</section>
+</main>
+<footer><b>AgentLedger</b><span>Read-only replay</span><code>4d694edea3b39fd2d1962cbd62c1f6c8</code></footer>
+</body></html>

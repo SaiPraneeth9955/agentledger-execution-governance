@@ -1,0 +1,891 @@
+{
+  "run": {
+    "actor": "operator",
+    "agent": "resolution",
+    "approval": {
+      "binding": "d3add082446f1d5f03009613e57db3f96794b6351ac9cb6d8e23539974caa24e",
+      "created": 1798127793.5572987,
+      "expires": 1798127913.5572987,
+      "id": "0bbbf19a24e0459189772c145239017e",
+      "reviewer": "reviewer",
+      "status": "consumed",
+      "version": 1
+    },
+    "calls": 3,
+    "deadline": 1798127971.4534824,
+    "head": "adf8267b8edf9cdf3eeeed03d10159d7e03ea9668c201aad08b49328d752d9ad",
+    "id": "351a5b55626841499226c3996aa5f06b",
+    "intent": {
+      "args": {
+        "cents": 3200,
+        "order": "O1",
+        "tenant": "demo"
+      },
+      "key": "965e234a18f8743a9f0f65d091ad56cd1bfe697efddf7bb199c12a4aafab97b4"
+    },
+    "lease": 1798127850.0920334,
+    "mode": "multi",
+    "model": "qwen2.5-coder:3b",
+    "order": "O1",
+    "origin": null,
+    "prompt": "ops-3",
+    "proposal": {
+      "cents": 3200,
+      "handoff": "finish",
+      "order": "O1",
+      "tool": "refund"
+    },
+    "receipt": "df8f5c5214674931927c688d936712d8",
+    "result": "refunded",
+    "role": "operator",
+    "root": "cfefd35d5317ef4c",
+    "seq": 26,
+    "stage": "resolution",
+    "state": "completed",
+    "tenant": "demo",
+    "tools": 3,
+    "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+  },
+  "events": [
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "6bccb54475fcfb9abd30feb7ccb6ff642cd6d1de2dd4780637e3e2541370f9b0",
+      "id": "f79bd229c0df4ce7ad5e343a2f2a281e",
+      "operation": "submitted",
+      "payload": {
+        "mode": "multi",
+        "model": "qwen2.5-coder:3b",
+        "order": "O1",
+        "origin": null,
+        "prompt": "ops-3",
+        "state": "queued"
+      },
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 1,
+      "time_ns": 1798127791460183700
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "62968bf86c71667cf942195c0797acd973510a854b6b5e0496bbd466e96e674f",
+      "id": "3858e09d00864a2f80dbb4c4230fc989",
+      "operation": "claimed",
+      "payload": {
+        "calls": 1,
+        "stage": "intake",
+        "state": "running"
+      },
+      "previous": "6bccb54475fcfb9abd30feb7ccb6ff642cd6d1de2dd4780637e3e2541370f9b0",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 2,
+      "time_ns": 1798127791557437600
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "482cb8b3fc7f2fa597bd2012fb9ec7ce06b1e24051b58fa4daca5313a71ecf8f",
+      "id": "a285ba1be89849e48709ff3d41f37202",
+      "operation": "attempt",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "investigation",
+          "order": "O1",
+          "tool": "lookup_order"
+        },
+        "state": "running",
+        "usage": {
+          "input": 74,
+          "load_ns": 6212500,
+          "ms": 753.32,
+          "output": 35
+        }
+      },
+      "previous": "62968bf86c71667cf942195c0797acd973510a854b6b5e0496bbd466e96e674f",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 3,
+      "time_ns": 1798127792350090700
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "ALLOW",
+      "digest": "2da42f7907fa24de4f32e6d0d227d41be54019e49f5a796d5cd218453b4918f6",
+      "id": "da6ef051919d4c06b536019e5264d9a7",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "investigation",
+          "order": "O1",
+          "tool": "lookup_order"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "read",
+        "stage": "intake",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "lookup_order",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "482cb8b3fc7f2fa597bd2012fb9ec7ce06b1e24051b58fa4daca5313a71ecf8f",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 4,
+      "time_ns": 1798127792350090700
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "ALLOW",
+      "digest": "3598e0ab8953df6b4dd133e2963032b1ae33888782ed137208e0520cf539cf2d",
+      "id": "24569b2b0b6c466dafab716ee5ed1bc0",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "investigation",
+          "order": "O1",
+          "tool": "lookup_order"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "read",
+        "stage": "intake",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "lookup_order",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "2da42f7907fa24de4f32e6d0d227d41be54019e49f5a796d5cd218453b4918f6",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 5,
+      "time_ns": 1798127792369872100
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "70258410e635037dad7098a0cdf9dfd3b53f89cfe51cd55c03dd8d8231503cb0",
+      "id": "a50d47b94ae14715bdc5226710990052",
+      "operation": "tool",
+      "payload": {
+        "duration_ns": 0,
+        "output": {
+          "paid_cents": 3200
+        },
+        "result": "found",
+        "state": "queued",
+        "tool": "lookup_order"
+      },
+      "previous": "3598e0ab8953df6b4dd133e2963032b1ae33888782ed137208e0520cf539cf2d",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 6,
+      "time_ns": 1798127792369872100
+    },
+    {
+      "actor": "operator",
+      "agent": "intake",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "9247a13a989983c7e39bb03786f981c5afe23e3b48733259ded827d7f092e59b",
+      "id": "9a603d61009b4194bd35bb0c14a55e63",
+      "operation": "handoff",
+      "payload": {
+        "state": "queued",
+        "target": "investigation"
+      },
+      "previous": "70258410e635037dad7098a0cdf9dfd3b53f89cfe51cd55c03dd8d8231503cb0",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 7,
+      "time_ns": 1798127792369872100
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "46360bbf12dca6cba7fcec967887f0f667f0347bf3c9d865bc8a2816dc73d140",
+      "id": "d94c7246f8714dfaa7b649b5e93d3a60",
+      "operation": "checkpoint",
+      "payload": {
+        "state": "queued"
+      },
+      "previous": "9247a13a989983c7e39bb03786f981c5afe23e3b48733259ded827d7f092e59b",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 8,
+      "time_ns": 1798127792369872100
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "79de91c02b30355cd3f27d8d4b896ee9496c202dc7e007c117f5282ae773621b",
+      "id": "dd07b2ca941044569b71b6d58df81e11",
+      "operation": "claimed",
+      "payload": {
+        "calls": 2,
+        "stage": "investigation",
+        "state": "running"
+      },
+      "previous": "46360bbf12dca6cba7fcec967887f0f667f0347bf3c9d865bc8a2816dc73d140",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 9,
+      "time_ns": 1798127792423584300
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "5993342f5435c311b1c701a18819205cd998b73c8e8953fe9fb549c32f57b778",
+      "id": "ceccfa09c12349319a81686c366b2694",
+      "operation": "attempt",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "resolution",
+          "order": "O1",
+          "tool": "check_delivery"
+        },
+        "state": "running",
+        "usage": {
+          "input": 72,
+          "load_ns": 5188900,
+          "ms": 467.98,
+          "output": 34
+        }
+      },
+      "previous": "79de91c02b30355cd3f27d8d4b896ee9496c202dc7e007c117f5282ae773621b",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 10,
+      "time_ns": 1798127792953429400
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "ALLOW",
+      "digest": "ba07f6d9deeef3d87ec5b6ad7241a7d233a10f591521455d00ed1671b6155f19",
+      "id": "4690d54a8dcf4611a5b2eb58d7a5ab81",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "resolution",
+          "order": "O1",
+          "tool": "check_delivery"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "read",
+        "stage": "investigation",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "check_delivery",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "5993342f5435c311b1c701a18819205cd998b73c8e8953fe9fb549c32f57b778",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 11,
+      "time_ns": 1798127792954551400
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "ALLOW",
+      "digest": "400daf23eecbf2d397944cb2756fcf0337b8f128c98af93ab92735a827c9326f",
+      "id": "95565a92bf0a4c6e87b5077f2a07e9c2",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 0,
+          "handoff": "resolution",
+          "order": "O1",
+          "tool": "check_delivery"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "read",
+        "stage": "investigation",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "check_delivery",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "ba07f6d9deeef3d87ec5b6ad7241a7d233a10f591521455d00ed1671b6155f19",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 12,
+      "time_ns": 1798127792976406400
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "59e67ee3d12018d08e22991282b9b0283cc15d54622cb44b2455f3f884c9bf45",
+      "id": "4cdec7454e7748139fa802879f1d0d3d",
+      "operation": "tool",
+      "payload": {
+        "duration_ns": 0,
+        "output": {
+          "delivery": "lost"
+        },
+        "result": "checked",
+        "state": "queued",
+        "tool": "check_delivery"
+      },
+      "previous": "400daf23eecbf2d397944cb2756fcf0337b8f128c98af93ab92735a827c9326f",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 13,
+      "time_ns": 1798127792976406400
+    },
+    {
+      "actor": "operator",
+      "agent": "investigation",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "2edb048c081b18de2c065c5c6e41276287b21ffdeb07ec7b2154437b79380a83",
+      "id": "9217d879a53d477f9e646c87b8939317",
+      "operation": "handoff",
+      "payload": {
+        "state": "queued",
+        "target": "resolution"
+      },
+      "previous": "59e67ee3d12018d08e22991282b9b0283cc15d54622cb44b2455f3f884c9bf45",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 14,
+      "time_ns": 1798127792977406500
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "ee11d18000784a0953762fafced0024f7692bf7fd705c3cc5bbc7abaf9c01690",
+      "id": "2196e797e898479dbcb3c6c631250a32",
+      "operation": "checkpoint",
+      "payload": {
+        "state": "queued"
+      },
+      "previous": "2edb048c081b18de2c065c5c6e41276287b21ffdeb07ec7b2154437b79380a83",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 15,
+      "time_ns": 1798127792977406500
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "efc6ff78656ec383604a85d640d52e111c1c74de16ddb8645c8fdb97b8a553ad",
+      "id": "f61bf80a74354a67ac34a1b87c6487d0",
+      "operation": "claimed",
+      "payload": {
+        "calls": 3,
+        "stage": "resolution",
+        "state": "running"
+      },
+      "previous": "ee11d18000784a0953762fafced0024f7692bf7fd705c3cc5bbc7abaf9c01690",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 16,
+      "time_ns": 1798127793027898900
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "c9319e2bf08253b183419d71310922c109c787e8217dfc638c2f81de5e171f30",
+      "id": "7db22486dfc343a5bf8a9ca24279c9d9",
+      "operation": "attempt",
+      "payload": {
+        "arguments": {
+          "cents": 3200,
+          "handoff": "finish",
+          "order": "O1",
+          "tool": "refund"
+        },
+        "state": "running",
+        "usage": {
+          "input": 173,
+          "load_ns": 6112400,
+          "ms": 494.51,
+          "output": 36
+        }
+      },
+      "previous": "efc6ff78656ec383604a85d640d52e111c1c74de16ddb8645c8fdb97b8a553ad",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 17,
+      "time_ns": 1798127793557298800
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "REQUIRE_APPROVAL",
+      "digest": "57cc5261b52c1039fd42537658ed9feacd41f80bbbac2cf7ac568721b4b03a6e",
+      "id": "9b5ec4c5b49b4093912f359967a7ba30",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 3200,
+          "handoff": "finish",
+          "order": "O1",
+          "tool": "refund"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "threshold",
+        "stage": "resolution",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "refund",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "c9319e2bf08253b183419d71310922c109c787e8217dfc638c2f81de5e171f30",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 18,
+      "time_ns": 1798127793557298800
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "656f589d9e3820b065601f48a0f3ec6d8ded2a8bd0b21671230f232d73a6a3ea",
+      "id": "dc677855149e4a2f9c1f108d6b86cc4b",
+      "operation": "approval_requested",
+      "payload": {
+        "binding": "d3add082446f1d5f03009613e57db3f96794b6351ac9cb6d8e23539974caa24e",
+        "created": 1798127793.5572987,
+        "expires": 1798127913.5572987,
+        "id": "0bbbf19a24e0459189772c145239017e",
+        "reviewer": "reviewer",
+        "state": "waiting",
+        "status": "pending",
+        "version": 1
+      },
+      "previous": "57cc5261b52c1039fd42537658ed9feacd41f80bbbac2cf7ac568721b4b03a6e",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 19,
+      "time_ns": 1798127793557298800
+    },
+    {
+      "actor": "reviewer",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "22329f4ccf41bf7a700dd7d7c0d02118969e9d98ce5ee3d6205ffb0934208c51",
+      "id": "a1940245bd7a499f9fe0dfbd85ed258d",
+      "operation": "approved",
+      "payload": {
+        "approval": "0bbbf19a24e0459189772c145239017e",
+        "state": "queued",
+        "wait_ms": 1229
+      },
+      "previous": "656f589d9e3820b065601f48a0f3ec6d8ded2a8bd0b21671230f232d73a6a3ea",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 20,
+      "time_ns": 1798127794786672200
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "2957911174cdd5a85385df3f53ae3075a3f3d8c17b30c293b8b448da97eab06e",
+      "id": "021e1d36a94743caa1b39239167f4a5a",
+      "operation": "claimed",
+      "payload": {
+        "calls": 3,
+        "stage": "resolution",
+        "state": "running"
+      },
+      "previous": "22329f4ccf41bf7a700dd7d7c0d02118969e9d98ce5ee3d6205ffb0934208c51",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 21,
+      "time_ns": 1798127795092033300
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "5582832dd2da277f5dac24e13d2fc91e61ea2b142e925feb247a5497c39dda1a",
+      "id": "c2c51ee697884892aa911b28b6f782b3",
+      "operation": "attempt",
+      "payload": {
+        "arguments": {
+          "cents": 3200,
+          "handoff": "finish",
+          "order": "O1",
+          "tool": "refund"
+        },
+        "state": "running",
+        "usage": {}
+      },
+      "previous": "2957911174cdd5a85385df3f53ae3075a3f3d8c17b30c293b8b448da97eab06e",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 22,
+      "time_ns": 1798127795113062000
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "REQUIRE_APPROVAL",
+      "digest": "f93cc358b4f4d9249365c8cf2d1b8fbc82c64c775e108af16c4d07597e04a6db",
+      "id": "61b5e794807f4a14990b22f39ddf818e",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 3200,
+          "handoff": "finish",
+          "order": "O1",
+          "tool": "refund"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "threshold",
+        "stage": "resolution",
+        "state": "running",
+        "threshold": 2000,
+        "tool": "refund",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "5582832dd2da277f5dac24e13d2fc91e61ea2b142e925feb247a5497c39dda1a",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 23,
+      "time_ns": 1798127795114063100
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "e0b9f9709bb6cb36cbeefa1d026091bcca6b474ae4afb77c8353249588b187c6",
+      "id": "f840daca79cc4979abfd05d9f7c42509",
+      "operation": "intent",
+      "payload": {
+        "args": {
+          "cents": 3200,
+          "order": "O1",
+          "tenant": "demo"
+        },
+        "key": "965e234a18f8743a9f0f65d091ad56cd1bfe697efddf7bb199c12a4aafab97b4",
+        "state": "committing"
+      },
+      "previous": "f93cc358b4f4d9249365c8cf2d1b8fbc82c64c775e108af16c4d07597e04a6db",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 24,
+      "time_ns": 1798127795114063100
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": "REQUIRE_APPROVAL",
+      "digest": "ca86281f561d3541e82ea3e686b1fa5e55ed2150af6831d79ccc35a50ab624c2",
+      "id": "70cbfdbd156e4234b4f3b927c4833887",
+      "operation": "policy",
+      "payload": {
+        "arguments": {
+          "cents": 3200,
+          "handoff": "finish",
+          "order": "O1",
+          "tool": "refund"
+        },
+        "evidence": {
+          "delivery": "lost",
+          "paid_cents": 3200
+        },
+        "limit": 5000,
+        "rule": "threshold",
+        "stage": "resolution",
+        "state": "committing",
+        "threshold": 2000,
+        "tool": "refund",
+        "tool_version": 1,
+        "version": 1
+      },
+      "previous": "e0b9f9709bb6cb36cbeefa1d026091bcca6b474ae4afb77c8353249588b187c6",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 25,
+      "time_ns": 1798127795151547600
+    },
+    {
+      "actor": "operator",
+      "agent": "resolution",
+      "correlation": "2e35aef17aa43be88639bfdf9a7de10d",
+      "decision": null,
+      "digest": "adf8267b8edf9cdf3eeeed03d10159d7e03ea9668c201aad08b49328d752d9ad",
+      "id": "d58bbf3b21c04678aa898e84271b7d43",
+      "operation": "effect",
+      "payload": {
+        "receipt": "df8f5c5214674931927c688d936712d8",
+        "state": "completed",
+        "tool": "refund"
+      },
+      "previous": "ca86281f561d3541e82ea3e686b1fa5e55ed2150af6831d79ccc35a50ab624c2",
+      "run": "351a5b55626841499226c3996aa5f06b",
+      "seq": 26,
+      "time_ns": 1798127795161856900
+    }
+  ],
+  "anchor": {
+    "digest": "adf8267b8edf9cdf3eeeed03d10159d7e03ea9668c201aad08b49328d752d9ad",
+    "run": "351a5b55626841499226c3996aa5f06b",
+    "seq": 26
+  },
+  "verified": true,
+  "spans": [
+    {
+      "attributes": {
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 17052400,
+      "id": "cfefd35d5317ef4c",
+      "name": "run",
+      "parent": null,
+      "start_ns": 1798127791453482400,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "ollama",
+        "gen_ai.request.model": "qwen2.5-coder:3b",
+        "gen_ai.usage.input_tokens": 74,
+        "gen_ai.usage.output_tokens": 35,
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 760096000,
+      "id": "7ac8d5bd3cd7327f",
+      "name": "chat qwen2.5-coder:3b",
+      "parent": "fd354744f128a3be",
+      "start_ns": 1798127791578158700,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 10907800,
+      "id": "c12812673adb436b",
+      "name": "policy.evaluate",
+      "parent": "fd354744f128a3be",
+      "start_ns": 1798127792349090300,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "lookup_order",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 12477200,
+      "id": "72b06e2840b1c2f3",
+      "name": "execute_tool lookup_order",
+      "parent": "fd354744f128a3be",
+      "start_ns": 1798127792369872100,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.agent.name": "intake",
+        "gen_ai.operation.name": "invoke_agent",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 815720600,
+      "id": "fd354744f128a3be",
+      "name": "invoke_agent intake",
+      "parent": "cfefd35d5317ef4c",
+      "start_ns": 1798127791578158700,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "ollama",
+        "gen_ai.request.model": "qwen2.5-coder:3b",
+        "gen_ai.usage.input_tokens": 72,
+        "gen_ai.usage.output_tokens": 34,
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 469062200,
+      "id": "e62034dd85e05b88",
+      "name": "chat qwen2.5-coder:3b",
+      "parent": "38848a09dc7dd3e9",
+      "start_ns": 1798127792448794100,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 22307100,
+      "id": "d00e4de3256ac78a",
+      "name": "policy.evaluate",
+      "parent": "38848a09dc7dd3e9",
+      "start_ns": 1798127792941654100,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "check_delivery",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 9001900,
+      "id": "d27791686cb5c18e",
+      "name": "execute_tool check_delivery",
+      "parent": "38848a09dc7dd3e9",
+      "start_ns": 1798127792974279400,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.agent.name": "investigation",
+        "gen_ai.operation.name": "invoke_agent",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 549179400,
+      "id": "38848a09dc7dd3e9",
+      "name": "invoke_agent investigation",
+      "parent": "cfefd35d5317ef4c",
+      "start_ns": 1798127792448794100,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "ollama",
+        "gen_ai.request.model": "qwen2.5-coder:3b",
+        "gen_ai.usage.input_tokens": 173,
+        "gen_ai.usage.output_tokens": 36,
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 495362800,
+      "id": "e76825ce44cd363e",
+      "name": "chat qwen2.5-coder:3b",
+      "parent": "0848d4748808f649",
+      "start_ns": 1798127793046948200,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 15983300,
+      "id": "de8c3f93b3acc40b",
+      "name": "policy.evaluate",
+      "parent": "0848d4748808f649",
+      "start_ns": 1798127793557298800,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.agent.name": "resolution",
+        "gen_ai.operation.name": "invoke_agent",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 538151300,
+      "id": "0848d4748808f649",
+      "name": "invoke_agent resolution",
+      "parent": "cfefd35d5317ef4c",
+      "start_ns": 1798127793046948200,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 11998300,
+      "id": "be34e0877c248909",
+      "name": "policy.evaluate",
+      "parent": "45b089bb3af71d2b",
+      "start_ns": 1798127795112063200,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "refund",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 18230300,
+      "id": "28b760032e048e7f",
+      "name": "execute_tool refund",
+      "parent": "45b089bb3af71d2b",
+      "start_ns": 1798127795150548600,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    },
+    {
+      "attributes": {
+        "gen_ai.agent.name": "resolution",
+        "gen_ai.operation.name": "invoke_agent",
+        "run.id": "351a5b55626841499226c3996aa5f06b"
+      },
+      "duration_ns": 75272000,
+      "id": "45b089bb3af71d2b",
+      "name": "invoke_agent resolution",
+      "parent": "cfefd35d5317ef4c",
+      "start_ns": 1798127795112063200,
+      "status": "UNSET",
+      "trace": "2e35aef17aa43be88639bfdf9a7de10d"
+    }
+  ],
+  "review_source": "automated browser integration test"
+}
