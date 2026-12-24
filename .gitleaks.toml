@@ -1,0 +1,17 @@
+title = "AgentLedger history scanner"
+
+[extend]
+useDefault = true
+
+# Frozen synthetic evidence contains deterministic SHA-256 idempotency digests
+# in intent.key and audit-event payload.key fields. Gitleaks' generic API-key
+# heuristic flags their 64-hex shape. Only exclude that exact match shape,
+# only for the generic-api-key rule, and only in the three verified fixtures.
+# Do not suppress any other rule, path, or differently shaped credential.
+[[allowlists]]
+description = "Synthetic SHA-256 action idempotency keys in frozen local-only evidence"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^evidence/(heldout-v2\.jsonl|live-test\.json|recovery\.json)$''']
+regexTarget = "match"
+regexes = ['''(?i)key["']?\s*[:=]\s*["']?[a-f0-9]{64}''']
