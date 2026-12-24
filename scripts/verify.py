@@ -38,9 +38,16 @@ def main():
     assert all(
         not c["overflow"] and not c["violations"] for c in read("evidence/browser.json")["checks"]
     )
+    mismatches = []
     for line in Path("evidence/manifest.sha256").read_text().splitlines():
         digest, file = line.split("  ", 1)
-        assert hashlib.sha256(Path(file).read_bytes()).hexdigest() == digest, file
+        actual = hashlib.sha256(Path(file).read_bytes()).hexdigest()
+        if actual != digest:
+            mismatches.append((file, digest, actual))
+    if mismatches:
+        for file, expected, actual in mismatches:
+            print(f"Evidence digest mismatch: {file}: expected={expected} actual={actual}")
+        raise AssertionError(f"{len(mismatches)} evidence digest mismatch(es)")
     print("Evidence manifests, archived sources, recovery and local audit verified")
 
 
