@@ -42,4 +42,23 @@ jobs:
         with:
           fetch-depth: 0
       - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
-      - run: "$(go env GOPATH)/bin/gitleaks git --redact --no-banner ."
+      - name: Scan history and summarize findings without exposing values
+        shell: bash
+        run: |
+          set +e
+          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner --report-format json --report-path /tmp/gitleaks-report.json .
+          result=$?
+          set -e
+          if [ -f /tmp/gitleaks-report.json ]; then
+            python - <<'PY'
+          import collections
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("/tmp/gitleaks-report.json").read_text())
+          counts = collections.Counter((row.get("File"), row.get("RuleID")) for row in rows)
+          print(f"Potential secret findings: {len(rows)}")
+          for (path, rule), count in sorted(counts.items()):
+              print(f"  {path}: {rule} ({count})")
+          PY
+          fi
+          exit "$result"
